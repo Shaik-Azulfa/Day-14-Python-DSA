@@ -1,0 +1,65 @@
+#Remove loop in linked list
+# Node Class
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+class Solution:
+    # Function to remove a loop in the linked list
+    def removeLoop(self, head):
+        """
+        Floyd's Cycle Detection + Remove Loop
+        Time: O(n) | Space: O(1)
+        """
+        if head is None or head.next is None:
+            return
+
+        slow = head
+        fast = head
+
+        # Step 1: Detect loop
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+            if slow == fast:
+                break
+        else:
+            return # No loop found
+
+        # Step 2: Find start of loop
+        slow = head
+        if slow == fast: # Loop at head
+            while fast.next!= slow:
+                fast = fast.next
+        else:
+            while slow.next!= fast.next:
+                slow = slow.next
+                fast = fast.next
+
+        # Step 3: Remove loop
+        fast.next = None
+#Are Anagrams
+class Solution:
+    # Function to check if two strings are anagrams
+    def areAnagrams(self, s1, s2):
+        """
+        Using frequency array / Counter
+        Time: O(n) | Space: O(1) for lowercase letters
+        """
+        # If lengths differ, not anagrams
+        if len(s1)!= len(s2):
+            return False
+
+        # Count frequency of each character
+        count = [0] * 26
+
+        for i in range(len(s1)):
+            count[ord(s1[i]) - ord('a')] += 1
+            count[ord(s2[i]) - ord('a')] -= 1
+
+        # If all counts are 0, they are anagrams
+        for val in count:
+            if val!= 0:
+                return False
+        return True
